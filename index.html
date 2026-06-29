@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laurent Kolawolé Amossou — Maire d'Adja-Ouèrè</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --blanc:#FFFFFF;
+      --creme:#FAF7F2;
+      --creme2:#F2EDE3;
+      --terre:#8B5E3C;
+      --terre-fonce:#6B4628;
+      --terre-clair:#C49A6C;
+      --terre-pale:#EDD9C0;
+      --vert-foret:#2D5A3D;
+      --vert-clair:#4A8960;
+      --or:#C9A94B;
+      --or-clair:#E8CC7A;
+      --sombre:#0F0D0A;
+      --mid:#2A2218;
+      --gris:#6B6254;
+      --gris-b:#A89880;
+      --nigeria:#008751;
+      --flag-y:#FCD116;
+      --flag-r:#E8112D;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--creme);color:var(--sombre);overflow-x:hidden}
+
+    /* === LOADER === */
+    #loader{
+      position:fixed;inset:0;z-index:9999;
+      background:var(--sombre);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      transition:opacity .9s ease,visibility .9s ease;
+    }
+    #loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+    .ld-ring{
+      width:90px;height:90px;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,.08);
+      border-top:2px solid var(--terre-clair);
+      animation:spin 1.2s linear infinite;
+      margin-bottom:8px;
+      display:flex;align-items:center;justify-content:center;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .ld-inner{
+      position:absolute;
+      width:70px;height:70px;border-radius:50%;
+      background:linear-gradient(135deg,var(--terre-fonce),var(--vert-foret));
+      display:flex;align-items:center;justify-content:center;
+      animation:none;
+    }
+    .ld-initials{
+      font-family:'Cinzel',serif;font-size:1.3rem;font-weight:700;
+      color:var(--blanc);letter-spacing:.05em;
+    }
+    .ld-name{
+      font-family:'Cinzel',serif;
+      font-size:clamp(.8rem,1.8vw,.95rem);
+      color:var(--terre-clair);
+      letter-spacing:.28em;text-transform:uppercase;
+      margin-top:24px;margin-bottom:6px;
+      animation:fu 1s ease .3s both;
+    }
+    .ld-sub{
+      font-size:.62rem;color:rgba(255,255,255,.35);
+      letter-spacing:.28em;text-transform:uppercase;margin-bottom:40px;
+      animation:fu 1s ease .5s both;
+    }
+    .ld-bar{width:160px;height:1px;background:rgba(255,255,255,.07)}
+    .ld-fill{
+      height:100%;
+      background:linear-gradient(90deg,var(--terre-clair),var(--or-clair));
+      width:0;animation:fb 2.5s ease .4s forwards;
+    }
+    @keyframes fb{to{width:100%}}
+    @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+    /* === NAV === */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      height:70px;padding:0 5%;
+      display:flex;align-items:center;justify-content:space-between;
+      background:rgba(250,247,242,0.94);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(139,94,60,0.12);
+      transition:box-shadow .3s;
+    }
+    nav.scrolled{box-shadow:0 2px 20px rgba(15,13,10,0.07)}
+    .nl{font-family:'Cinzel',serif;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sombre);text-decoration:none}
+    .nl span{color:var(--terre)}
+    .nlinks{display:flex;gap:30px;list-style:none}
+    .nlinks a{font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);text-decoration:none;position:relative;transition:color .2s}
+    .nlinks a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--terre);transform:scaleX(0);transition:transform .25s}
+    .nlinks a:hover{color:var(--terre)}
+    .nlinks a:hover::after{transform:scaleX(1)}
+    .ncta{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blanc)!important;background:var(--terre);padding:9px 22px;border-radius:2px;text-decoration:none;transition:background .2s,transform .2s}
+    .ncta:hover{background:var(--terre-clair);transform:translateY(-1px)}
+    .ncta::after{display:none!important}
+    .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+    .burger span{display:block;width:24px;height:2px;background:var(--sombre);transition:.3s}
+    .burger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+    .burger.open span:nth-child(2){opacity:0}
+    .burger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+    .mmenu{display:none;position:fixed;top:70px;left:0;right:0;background:var(--creme);z-index:99;padding:20px 5% 28px;border-bottom:1px solid var(--creme2);flex-direction:column;box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+    .mmenu.open{display:flex}
+    .mmenu a{font-size:.76rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);text-decoration:none;padding:13px 0;border-bottom:1px solid var(--creme2);transition:color .2s}
+    .mmenu a:hover{color:var(--terre)}
+    .mmenu .ncta{margin-top:18px;text-align:center}
+
+    /* === HERO UNIQUE : full-width avec photo gauche === */
+    #hero{
+      min-height:100vh;padding-top:70px;
+      display:grid;grid-template-columns:52% 1fr;
+      background:var(--creme);
+      position:relative;overflow:hidden;
+    }
+    .hero-photo-col{
+      position:relative;overflow:hidden;
+    }
+    .hero-photo-col img{
+      width:100%;height:100%;
+      object-fit:cover;object-position:top center;
+      display:block;
+    }
+    .hero-ph-placeholder{
+      width:100%;height:100%;min-height:600px;
+      background:linear-gradient(160deg,var(--creme2),#D4B897);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    }
+    .hero-ph-placeholder p{font-size:.62rem;letter-spacing:.15em;color:var(--gris);text-transform:uppercase}
+    /* Texture overlay */
+    .hero-photo-col::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(to right,transparent 60%,var(--creme) 100%);
+      pointer-events:none;
+    }
+
+    /* Étiquette flottante sur photo */
+    .hero-photo-label{
+      position:absolute;bottom:40px;left:32px;z-index:2;
+      display:flex;flex-direction:column;gap:4px;
+    }
+    .hero-photo-label-top{
+      font-family:'Cinzel',serif;
+      font-size:.58rem;font-weight:600;letter-spacing:.3em;
+      text-transform:uppercase;color:var(--terre-clair);
+    }
+    .hero-photo-label-commune{
+      font-family:'DM Serif Display',serif;
+      font-size:1.5rem;font-style:italic;
+      color:var(--blanc);
+      text-shadow:0 2px 8px rgba(15,13,10,.5);
+    }
+
+    .hero-right{
+      display:flex;flex-direction:column;justify-content:center;
+      padding:80px 7% 80px 5%;
+      position:relative;
+    }
+    /* Motif de fond */
+    .hero-right::before{
+      content:'';position:absolute;inset:0;
+      background-image:radial-gradient(circle at 80% 20%,rgba(139,94,60,.05) 0%,transparent 55%),
+                       radial-gradient(circle at 20% 80%,rgba(45,90,61,.04) 0%,transparent 50%);
+      pointer-events:none;
+    }
+
+    .hero-eyebrow{
+      display:flex;align-items:center;gap:10px;margin-bottom:24px;
+      opacity:0;animation:fu .9s ease 2.8s forwards;
+    }
+    .hero-eyebrow-line{width:28px;height:1px;background:var(--terre)}
+    .hero-eyebrow span{font-size:.6rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--terre)}
+
+    .hero-name{
+      font-family:'DM Serif Display',serif;
+      font-size:clamp(2.2rem,4vw,3.8rem);
+      font-weight:400;line-height:1.05;
+      color:var(--sombre);
+      opacity:0;animation:fu .9s ease 3s forwards;
+    }
+    .hero-name em{display:block;font-style:italic;color:var(--terre)}
+
+    .hero-func{
+      font-family:'Cinzel',serif;
+      font-size:clamp(.6rem,1vw,.75rem);
+      font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+      color:var(--gris);margin-top:16px;margin-bottom:28px;
+      opacity:0;animation:fu .9s ease 3.2s forwards;
+    }
+
+    .hero-orn{
+      display:flex;align-items:center;gap:10px;margin-bottom:26px;
+      opacity:0;animation:fu .9s ease 3.3s forwards;
+    }
+    .hero-orn-line{flex:1;height:1px;background:var(--creme2)}
+    .hero-orn-d{width:6px;height:6px;background:var(--terre-clair);transform:rotate(45deg)}
+
+    .hero-intro{
+      font-family:'DM Serif Display',serif;
+      font-size:clamp(.95rem,1.4vw,1.1rem);
+      font-style:italic;color:var(--gris);
+      line-height:1.75;max-width:420px;margin-bottom:36px;
+      opacity:0;animation:fu .9s ease 3.4s forwards;
+    }
+
+    .hero-btns{
+      display:flex;gap:14px;flex-wrap:wrap;
+      opacity:0;animation:fu .9s ease 3.6s forwards;
+    }
+    .btn-t{
+      display:inline-flex;align-items:center;gap:8px;
+      background:var(--terre);color:var(--blanc);
+      padding:13px 28px;font-size:.7rem;font-weight:700;
+      letter-spacing:.15em;text-transform:uppercase;
+      text-decoration:none;border-radius:2px;
+      transition:background .25s,transform .25s,box-shadow .25s;
+      box-shadow:0 4px 16px rgba(139,94,60,.3);
+    }
+    .btn-t:hover{background:var(--terre-clair);transform:translateY(-2px);box-shadow:0 8px 24px rgba(139,94,60,.4)}
+    .btn-o{
+      display:inline-flex;align-items:center;gap:8px;
+      border:1.5px solid var(--terre-pale);color:var(--terre);
+      padding:12px 24px;font-size:.7rem;font-weight:600;
+      letter-spacing:.15em;text-transform:uppercase;
+      text-decoration:none;border-radius:2px;
+      transition:all .25s;
+    }
+    .btn-o:hover{background:var(--terre);color:var(--blanc);border-color:var(--terre);transform:translateY(-2px)}
+
+    .hero-chips{
+      display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;
+      opacity:0;animation:fu .9s ease 3.8s forwards;
+    }
+    .chip{
+      padding:5px 14px;border-radius:20px;
+      border:1px solid var(--creme2);
+      font-size:.58rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--gris);
+    }
+    .chip.v{border-color:rgba(45,90,61,.3);color:var(--vert-foret);background:rgba(45,90,61,.05)}
+    .chip.t{border-color:var(--terre-pale);color:var(--terre);background:rgba(139,94,60,.05)}
+
+    .hero-stats{
+      position:absolute;bottom:0;left:0;right:0;
+      display:flex;
+      border-top:1px solid var(--creme2);
+    }
+    .hstat{
+      flex:1;padding:20px 24px;
+      border-right:1px solid var(--creme2);
+      opacity:0;animation:fu .9s ease 4s forwards;
+    }
+    .hstat:last-child{border-right:none}
+    .hstat-num{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--terre);line-height:1}
+    .hstat-label{font-size:.56rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gris-b);margin-top:3px}
+
+    /* === SECTIONS === */
+    section{padding:96px 5%}
+    .se{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .se-l{width:26px;height:1px;background:var(--terre)}
+    .se span{font-size:.6rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--terre)}
+    .stitle{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.1;color:var(--sombre);margin-bottom:16px}
+    .ssub{font-family:'DM Serif Display',serif;font-size:clamp(.9rem,1.3vw,1.05rem);font-style:italic;color:var(--gris);line-height:1.75;max-width:520px;margin-bottom:52px}
+
+    /* === PROFIL === */
+    #profil{background:var(--blanc)}
+    .profil-grid{display:grid;grid-template-columns:1fr 420px;gap:72px;align-items:start}
+
+    .profil-body p{font-size:.92rem;line-height:1.85;color:#3A2E24;margin-bottom:18px}
+
+    .key-facts{
+      display:grid;grid-template-columns:1fr 1fr;gap:1px;
+      background:var(--creme2);border:1px solid var(--creme2);
+      margin:32px 0;
+    }
+    .kf{background:var(--blanc);padding:20px 22px}
+    .kf-label{font-size:.56rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--terre-clair);margin-bottom:4px}
+    .kf-val{font-family:'DM Serif Display',serif;font-size:.98rem;color:var(--sombre)}
+
+    .quote-block{
+      position:relative;padding:24px 28px 24px 44px;
+      background:var(--creme);border:1px solid var(--creme2);
+      margin:28px 0;
+    }
+    .quote-block::before{
+      content:'"';position:absolute;top:10px;left:14px;
+      font-family:'DM Serif Display',serif;font-size:4rem;
+      color:var(--terre-pale);line-height:1;
+    }
+    .quote-block p{font-family:'DM Serif Display',serif;font-size:1.08rem;font-style:italic;color:var(--sombre);line-height:1.65}
+    .quote-block cite{display:block;margin-top:10px;font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--terre)}
+
+    .profil-right{}
+    .profil-photo{position:relative;margin-bottom:28px}
+    .profil-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block}
+    .profil-photo-ph{width:100%;aspect-ratio:3/4;background:var(--creme2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+    .profil-photo-ph p{font-size:.6rem;letter-spacing:.15em;color:var(--gris-b);text-transform:uppercase}
+    .profil-photo-ph svg{opacity:.2}
+    .profil-photo-border{position:absolute;top:-12px;right:-12px;bottom:12px;left:12px;border:2px solid var(--terre-pale);z-index:-1}
+    .profil-photo-ribbon{
+      position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);
+      background:var(--terre);color:var(--blanc);
+      padding:10px 20px;white-space:nowrap;
+      font-family:'Cinzel',serif;font-size:.62rem;font-weight:600;
+      letter-spacing:.2em;text-transform:uppercase;
+    }
+
+    .profil-card{
+      background:var(--sombre);padding:28px;
+    }
+    .pc-title{font-family:'Cinzel',serif;font-size:.62rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--terre-clair);margin-bottom:16px}
+    .pc-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .pc-item:last-child{border-bottom:none;margin-bottom:0}
+    .pc-icon{width:32px;height:32px;background:rgba(139,94,60,.15);border-radius:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+    .pc-label{font-size:.55rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:2px}
+    .pc-val{font-size:.82rem;color:rgba(255,255,255,.8)}
+
+    /* === PARCOURS === */
+    #parcours{background:var(--creme)}
+    .parc-layout{display:grid;grid-template-columns:280px 1fr;gap:56px;align-items:start}
+    .parc-side{}
+    .parc-side-title{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--terre);line-height:1.1;margin-bottom:20px}
+    .parc-side-desc{font-size:.82rem;line-height:1.75;color:var(--gris);margin-bottom:28px}
+    .parc-side-badge{
+      background:var(--sombre);padding:20px;
+    }
+    .psb-label{font-size:.56rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--terre-clair);margin-bottom:6px}
+    .psb-val{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--blanc);line-height:1}
+    .psb-sub{font-size:.7rem;color:rgba(255,255,255,.4);margin-top:4px}
+
+    .tl{position:relative;padding-left:28px}
+    .tl::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1px;background:var(--creme2)}
+    .tl-item{
+      position:relative;margin-bottom:32px;
+      opacity:0;transform:translateX(-16px);
+      transition:opacity .6s ease,transform .6s ease;
+    }
+    .tl-item.vis{opacity:1;transform:translateX(0)}
+    .tl-dot{
+      position:absolute;left:-34px;top:4px;
+      width:12px;height:12px;border-radius:50%;
+      background:var(--terre);
+      border:2px solid var(--creme);
+      box-shadow:0 0 0 3px var(--terre-pale);
+    }
+    .tl-item:hover .tl-dot{background:var(--vert-foret);box-shadow:0 0 0 3px rgba(45,90,61,.2)}
+    .tl-period{font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--terre-clair);margin-bottom:4px}
+    .tl-role{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--sombre);margin-bottom:6px}
+    .tl-desc{font-size:.8rem;line-height:1.75;color:var(--gris)}
+
+    /* === VISION === */
+    #vision{
+      background:var(--vert-foret);color:var(--blanc);
+      position:relative;overflow:hidden;
+    }
+    #vision::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse at 70% 30%,rgba(139,94,60,.12) 0%,transparent 60%);
+    }
+    #vision .se-l{background:var(--terre-clair)}
+    #vision .se span{color:var(--terre-clair)}
+    #vision .stitle{color:var(--blanc)}
+    #vision .ssub{color:rgba(255,255,255,.45)}
+
+    .vision-mosaic{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      grid-template-rows:auto;
+      gap:1px;
+      background:rgba(255,255,255,.06);
+    }
+    .vm-card{
+      background:var(--vert-foret);
+      padding:32px 26px;
+      border:1px solid rgba(255,255,255,.05);
+      transition:background .3s,transform .3s;
+      opacity:0;transform:translateY(18px);
+    }
+    .vm-card.vis{opacity:1;transform:translateY(0)}
+    .vm-card:hover{background:rgba(255,255,255,.04);transform:translateY(-3px)}
+    .vm-card.featured{
+      grid-column:span 2;
+      display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;
+    }
+    .vm-icon{
+      width:40px;height:40px;
+      background:rgba(201,169,75,.12);
+      border-radius:3px;
+      display:flex;align-items:center;justify-content:center;
+      margin-bottom:18px;
+    }
+    .vm-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--blanc);margin-bottom:8px}
+    .vm-desc{font-size:.78rem;line-height:1.75;color:rgba(255,255,255,.5)}
+
+    /* === REALISATION === */
+    #real{background:var(--blanc)}
+    .real-masonry{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+    .rm-card{
+      padding:30px;
+      border:1.5px solid var(--creme2);
+      border-radius:3px;
+      transition:border-color .3s,box-shadow .3s,transform .3s;
+      opacity:0;transform:translateY(16px);
+    }
+    .rm-card.vis{opacity:1;transform:translateY(0)}
+    .rm-card:hover{border-color:var(--terre-pale);box-shadow:0 8px 28px rgba(139,94,60,.08);transform:translateY(-3px)}
+    .rm-card.accent{
+      background:var(--terre);border-color:var(--terre);
+      grid-column:span 2;
+    }
+    .rm-card.accent .rm-title,.rm-card.accent .rm-num{color:var(--blanc)}
+    .rm-card.accent .rm-desc{color:rgba(255,255,255,.7)}
+    .rm-card.accent .rm-tag{background:rgba(255,255,255,.15);color:rgba(255,255,255,.9)}
+    .rm-num{font-family:'DM Serif Display',serif;font-size:2.5rem;color:var(--creme2);line-height:1;margin-bottom:12px}
+    .rm-title{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sombre);margin-bottom:10px}
+    .rm-desc{font-size:.8rem;line-height:1.8;color:var(--gris)}
+    .rm-tag{display:inline-block;margin-top:14px;padding:4px 12px;background:var(--creme);color:var(--terre);font-size:.56rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border-radius:2px}
+
+    /* === GALERIE === */
+    #galerie{background:var(--creme)}
+    .gal-layout{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      grid-template-rows:280px 280px;
+      gap:10px;
+    }
+    .gi{position:relative;overflow:hidden;cursor:pointer}
+    .gi.span2c{grid-column:span 2}
+    .gi.span2r{grid-row:span 2}
+    .gi img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s ease}
+    .gi:hover img{transform:scale(1.05)}
+    .gi-ph{width:100%;height:100%;background:var(--creme2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+    .gi-ph svg{opacity:.2}
+    .gi-ph p{font-size:.58rem;letter-spacing:.15em;color:var(--gris-b);text-transform:uppercase}
+    .gi-ov{position:absolute;inset:0;background:rgba(15,13,10,0);transition:background .3s;display:flex;align-items:flex-end;padding:20px}
+    .gi:hover .gi-ov{background:rgba(15,13,10,.18)}
+    .gi-cap{
+      font-family:'DM Serif Display',serif;font-style:italic;
+      font-size:.9rem;color:rgba(255,255,255,0);
+      transition:color .3s;
+    }
+    .gi:hover .gi-cap{color:rgba(255,255,255,.9)}
+
+    /* === COMMUNE INFO === */
+    #commune{background:var(--sombre);color:var(--blanc)}
+    #commune .se-l{background:var(--terre-clair)}
+    #commune .se span{color:var(--terre-clair)}
+    #commune .stitle{color:var(--blanc)}
+    #commune .ssub{color:rgba(255,255,255,.4)}
+
+    .commune-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,.05)}
+    .cg-card{background:var(--sombre);padding:32px}
+    .cg-icon{width:40px;height:40px;background:rgba(139,94,60,.1);border-radius:3px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+    .cg-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--blanc);margin-bottom:8px}
+    .cg-desc{font-size:.78rem;line-height:1.75;color:rgba(255,255,255,.45)}
+
+    /* === CONTACT === */
+    #contact{background:var(--creme)}
+    .ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+    .ct-info-block{display:flex;flex-direction:column;gap:0}
+    .ct-item{display:flex;gap:18px;align-items:flex-start;padding:24px 0;border-bottom:1px solid var(--creme2)}
+    .ct-item:first-child{padding-top:0}
+    .ct-item:last-child{border-bottom:none}
+    .ct-icon{width:42px;height:42px;flex-shrink:0;background:var(--terre-pale);border-radius:3px;display:flex;align-items:center;justify-content:center}
+    .ct-label{font-size:.56rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--terre);margin-bottom:3px}
+    .ct-val{font-family:'DM Serif Display',serif;font-size:.98rem;color:var(--sombre);text-decoration:none;transition:color .2s}
+    a.ct-val:hover{color:var(--terre)}
+
+    .form-wrap{background:var(--blanc);padding:36px;border:1px solid var(--creme2)}
+    .fh{font-family:'DM Serif Display',serif;font-size:1.4rem;font-style:italic;color:var(--sombre);margin-bottom:24px}
+    .fg2{margin-bottom:16px}
+    .fl2{display:block;font-size:.56rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);margin-bottom:7px}
+    .fi2,.fta2{
+      width:100%;background:var(--creme);
+      border:1px solid var(--creme2);border-radius:2px;
+      padding:12px 14px;
+      font-family:'DM Sans',sans-serif;font-size:.86rem;color:var(--sombre);outline:none;
+      transition:border-color .2s;
+    }
+    .fi2::placeholder,.fta2::placeholder{color:var(--gris-b)}
+    .fi2:focus,.fta2:focus{border-color:var(--terre)}
+    .fta2{height:110px;resize:none}
+    .fsub2{
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      width:100%;background:var(--terre);
+      color:var(--blanc);border:none;cursor:pointer;
+      padding:14px;
+      font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:700;
+      letter-spacing:.18em;text-transform:uppercase;
+      border-radius:2px;transition:background .25s,transform .25s;
+    }
+    .fsub2:hover{background:var(--terre-clair);transform:translateY(-2px)}
+
+    /* === FOOTER === */
+    footer{background:var(--sombre);padding:44px 5% 28px;text-align:center}
+    .fl3{font-family:'Cinzel',serif;font-size:.95rem;font-weight:600;color:var(--terre-clair);letter-spacing:.18em;margin-bottom:8px}
+    .fs3{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:22px}
+    .fflag{display:flex;width:32px;height:22px;border-radius:2px;overflow:hidden;margin:0 auto 18px}
+    .fflag div{flex:1}
+    .fg3{background:#008751}.fy3{background:#FCD116}.fr3{background:#E8112D}
+    .fdiv{width:32px;height:1px;background:rgba(139,94,60,.25);margin:0 auto 18px}
+    .fcopy{font-size:.6rem;color:rgba(255,255,255,.12);letter-spacing:.08em}
+
+    /* === WA === */
+    .wa{position:fixed;bottom:28px;right:28px;z-index:200;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);text-decoration:none;transition:transform .2s,box-shadow .2s}
+    .wa:hover{transform:scale(1.1);box-shadow:0 8px 28px rgba(37,211,102,.5)}
+
+    /* === REVEAL === */
+    .rev{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .rev.vis{opacity:1;transform:translateY(0)}
+
+    /* === RESPONSIVE === */
+    @media(max-width:1100px){
+      #hero{grid-template-columns:1fr 1fr}
+      .profil-grid{grid-template-columns:1fr 360px;gap:48px}
+      .real-masonry{grid-template-columns:1fr 1fr}
+      .rm-card.accent{grid-column:span 1}
+      .vision-mosaic{grid-template-columns:1fr 1fr}
+      .vm-card.featured{grid-column:span 1;grid-template-columns:1fr}
+      .commune-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:900px){
+      nav{padding:0 4%}
+      .nlinks,.ncta{display:none}
+      .burger{display:flex}
+      section{padding:68px 4%}
+      #hero{grid-template-columns:1fr;min-height:auto}
+      .hero-photo-col{min-height:380px}
+      .hero-photo-col::after{background:linear-gradient(to top,var(--creme) 0%,transparent 40%)}
+      .hero-right{padding:48px 5% 80px}
+      .hero-stats{position:relative}
+      .profil-grid{grid-template-columns:1fr;gap:48px}
+      .profil-photo-border{display:none}
+      .parc-layout{grid-template-columns:1fr}
+      .parc-side{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+      .vision-mosaic{grid-template-columns:1fr}
+      .vm-card.featured{grid-column:span 1}
+      .real-masonry{grid-template-columns:1fr}
+      .commune-grid{grid-template-columns:1fr}
+      .ct-grid{grid-template-columns:1fr;gap:48px}
+      .gal-layout{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+      .gi.span2c,.gi.span2r{grid-column:span 1;grid-row:span 1}
+      .key-facts{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .hero-btns{flex-direction:column}
+      .btn-t,.btn-o{justify-content:center}
+      .parc-side{grid-template-columns:1fr}
+      .gal-layout{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-ring">
+    <div class="ld-inner">
+      <div class="ld-initials">LKA</div>
+    </div>
+  </div>
+  <div class="ld-name">Laurent Kolawolé Amossou</div>
+  <div class="ld-sub">Maire d'Adja-Ouèrè &nbsp;·&nbsp; Plateau &nbsp;·&nbsp; Bénin</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nl">L. K. <span>Amossou</span></a>
+  <ul class="nlinks">
+    <li><a href="#profil">Profil</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#real">Réalisations</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#contact" class="ncta">Contact</a></li>
+  </ul>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mmenu" id="mmenu">
+  <a href="#profil" onclick="cm()">Profil</a>
+  <a href="#parcours" onclick="cm()">Parcours</a>
+  <a href="#vision" onclick="cm()">Vision</a>
+  <a href="#real" onclick="cm()">Réalisations</a>
+  <a href="#galerie" onclick="cm()">Galerie</a>
+  <a href="#contact" class="ncta" onclick="cm()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-photo-col">
+    <img src="pha.jpg" alt="Laurent Kolawolé Amossou, Maire d'Adja-Ouèrè"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="hero-ph-placeholder" style="display:none">
+      <svg width="52" height="52" fill="none" stroke="rgba(139,94,60,.4)" stroke-width="1" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+      <p>pha.jpg</p>
+    </div>
+    <div class="hero-photo-label">
+      <span class="hero-photo-label-top">Commune d'</span>
+      <span class="hero-photo-label-commune">Adja-Ouèrè</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Département du Plateau · Bénin</span>
+    </div>
+    <h1 class="hero-name">
+      Laurent<br>
+      Kolawolé<br>
+      <em>Amossou</em>
+    </h1>
+    <p class="hero-func">Maire d'Adja-Ouèrè &nbsp;·&nbsp; Mandature 2026–2033</p>
+    <div class="hero-orn">
+      <div class="hero-orn-line"></div>
+      <div class="hero-orn-d"></div>
+      <div class="hero-orn-line"></div>
+    </div>
+    <p class="hero-intro">
+      Statisticien de formation, homme de terrain par vocation — Laurent Kolawolé Amossou porte une vision ancrée dans les réalités d'Adja-Ouèrè, carrefour agricole et porte du Nigéria.
+    </p>
+    <div class="hero-btns">
+      <a href="#vision" class="btn-t">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Sa vision
+      </a>
+      <a href="#real" class="btn-o">Ses réalisations</a>
+    </div>
+    <div class="hero-chips">
+      <span class="chip t">Bloc Républicain</span>
+      <span class="chip v">Mandat 2026–2033</span>
+      <span class="chip">Statisticien</span>
+      <span class="chip">Né à Kétou · 1982</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-num">550</div>
+        <div class="hstat-label">km² superficie</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">6</div>
+        <div class="hstat-label">arrondissements</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">76</div>
+        <div class="hstat-label">villages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFIL -->
+<section id="profil">
+  <div class="profil-grid">
+    <div class="profil-body">
+      <div class="se rev"><div class="se-l"></div><span>Qui est-il</span></div>
+      <h2 class="stitle rev">Un statisticien<br>au service de sa commune.</h2>
+
+      <div class="rev">
+        <p>Né le <strong>3 août 1982 à Kétou</strong>, Laurent Kolawolé Amossou a grandi dans ce Sud-Est béninois où les frontières poreuses avec le Nigéria ont forgé une culture de l'échange, du commerce et de la débrouillardise. De formation <strong>statisticien</strong>, il a appris à lire les données, à mesurer les réalités du terrain avant d'agir — une approche qui transparaît dans son style de gouvernance.</p>
+        <p>Longtemps engagé pour les populations de la <strong>21ème Circonscription Électorale</strong> (Adja-Ouèrè, Ifangni, Sakété), il était candidat titulaire du Bloc Républicain aux législatives, porte-parole d'un ancrage territorial profond : partout où il se rendait en campagne, les habitants le recevaient en bienfaiteur reconnu, capable d'apporter aussi bien du soutien au quotidien que des conseils avisés.</p>
+        <p>Le <strong>16 février 2026</strong>, lors de l'installation du Conseil communal d'Adja-Ouèrè, il est officiellement investi comme <strong>Maire</strong> par le préfet du Plateau, Valère Sètonnougbo. Ses deux adjoints, <strong>Lakanmi Achille Olawolé</strong> (1er) et <strong>Paulin Hounkpatin</strong> (2e), complètent un exécutif communal résolu à transformer la commune.</p>
+        <p>Dès sa prise de fonction, le Maire Amossou a affirmé une disponibilité totale : « <em>Je suis disponible à descendre dans les arrondissements avec vous pour les séances de sensibilisation</em> » — un engagement de proximité rare qui dit beaucoup sur l'homme et sur sa méthode.</p>
+      </div>
+
+      <div class="key-facts rev">
+        <div class="kf"><div class="kf-label">Né à</div><div class="kf-val">Kétou, le 03/08/1982</div></div>
+        <div class="kf"><div class="kf-label">Formation</div><div class="kf-val">Statisticien</div></div>
+        <div class="kf"><div class="kf-label">Parti</div><div class="kf-val">Bloc Républicain (BR)</div></div>
+        <div class="kf"><div class="kf-label">Investi maire</div><div class="kf-val">16 février 2026</div></div>
+        <div class="kf"><div class="kf-label">1er Adjoint</div><div class="kf-val">Lakanmi Achille Olawolé</div></div>
+        <div class="kf"><div class="kf-label">2e Adjoint</div><div class="kf-val">Paulin Hounkpatin</div></div>
+      </div>
+
+      <div class="quote-block rev">
+        <p>« Je suis disponible à descendre dans les arrondissements avec vous pour les séances de sensibilisation. »</p>
+        <cite>— Laurent Kolawolé Amossou, Maire d'Adja-Ouèrè · Mars 2026</cite>
+      </div>
+    </div>
+
+    <div class="profil-right rev">
+      <div class="profil-photo">
+        <div class="profil-photo-border"></div>
+        <img src="phb.jpg" alt="Portrait — Laurent Kolawolé Amossou"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="profil-photo-ph" style="display:none">
+          <svg width="44" height="44" fill="none" stroke="#8B5E3C" stroke-width="1" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+          <p>phb.jpg</p>
+        </div>
+        <div class="profil-photo-ribbon">Maire · 2026–2033</div>
+      </div>
+
+      <div class="profil-card">
+        <div class="pc-title">Coordonnées officielles</div>
+        <div class="pc-item">
+          <div class="pc-icon"><svg width="17" height="17" fill="none" stroke="#C49A6C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 011 1.18 2 2 0 013 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg></div>
+          <div>
+            <div class="pc-label">Téléphone mairie</div>
+            <div class="pc-val">+229 95 05 54 54<br>+229 97 60 90 48</div>
+          </div>
+        </div>
+        <div class="pc-item">
+          <div class="pc-icon"><svg width="17" height="17" fill="none" stroke="#C49A6C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+          <div>
+            <div class="pc-label">Email</div>
+            <div class="pc-val">mairieouere@yahoo.fr</div>
+          </div>
+        </div>
+        <div class="pc-item">
+          <div class="pc-icon"><svg width="17" height="17" fill="none" stroke="#C49A6C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <div class="pc-label">Adresse</div>
+            <div class="pc-val">BP 02 Adja-Ouèrè<br>Département du Plateau</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours">
+  <div class="parc-layout">
+    <div class="parc-side rev">
+      <div>
+        <div class="se"><div class="se-l"></div><span>Itinéraire</span></div>
+        <h2 class="parc-side-title">De Kétou<br>à l'hôtel de ville.</h2>
+        <p class="parc-side-desc">Fils du Plateau, formé dans les chiffres et les données, façonné par l'engagement de terrain — Laurent Amossou a construit chaque étape en vue de servir sa communauté.</p>
+      </div>
+      <div class="parc-side-badge">
+        <div class="psb-label">Investi Maire le</div>
+        <div class="psb-val">16 Fév.<br>2026</div>
+        <div class="psb-sub">Mandature 2026–2033</div>
+      </div>
+    </div>
+
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">03 Août 1982</div>
+        <div class="tl-role">Naissance à Kétou</div>
+        <div class="tl-desc">Originaire de Kétou dans le département du Plateau, Laurent Kolawolé Amossou grandit dans ce berceau culturel Yoruba, nourri par la tradition commerciale et l'attachement aux valeurs communautaires.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Formation</div>
+        <div class="tl-role">Statisticien diplômé</div>
+        <div class="tl-desc">Formation professionnelle en statistiques — une discipline qui lui forge une rigueur d'analyse, une capacité à objectiver les problèmes et à piloter des projets par les données. Un atout précieux pour la gouvernance locale.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Engagement citoyen</div>
+        <div class="tl-role">Bienfaiteur communautaire à Adja-Ouèrè</div>
+        <div class="tl-desc">Avant tout engagement politique officiel, il est reconnu par les populations comme un homme de présence : soutien individuel, appui aux familles, conseils, accompagnement — une réputation bâtie dans la durée et la constance.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Législatives BR</div>
+        <div class="tl-role">Candidat titulaire Bloc Républicain · 21ème Circ.</div>
+        <div class="tl-desc">Présenté en 2ème position titulaire sur la liste BR de la 21ème Circonscription Électorale (Adja-Ouèrè, Ifangni, Sakété), il mobilise les populations en faveur du parti — un tremplin vers la gouvernance communale.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">11 Janvier 2026</div>
+        <div class="tl-role">Élections communales · Victoire du Bloc Républicain</div>
+        <div class="tl-desc">À l'issue des élections communales et municipales du 11 janvier 2026, le Bloc Républicain s'impose comme parti majoritaire au conseil communal d'Adja-Ouèrè.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">16 Février 2026</div>
+        <div class="tl-role">Installation comme Maire d'Adja-Ouèrè</div>
+        <div class="tl-desc">Investiture officielle par le Préfet du Plateau, Valère Sètonnougbo. Laurent Kolawolé Amossou prend la tête de la commune d'Adja-Ouèrè pour la mandature 2026–2033, accompagné de ses deux adjoints.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="se rev"><div class="se-l"></div><span>Priorités 2026–2033</span></div>
+  <h2 class="stitle rev">Adja-Ouèrè,<br><span style="color:var(--or-clair)">une commune qui avance.</span></h2>
+  <p class="ssub rev">Six axes concrets pour transformer le quotidien des habitants des 76 villages et des 6 arrondissements de la commune.</p>
+
+  <div class="vision-mosaic">
+    <div class="vm-card featured">
+      <div>
+        <div class="vm-icon"><svg width="20" height="20" fill="none" stroke="#C9A94B" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="vm-title">Emploi des jeunes · Partenariat AnpE</div>
+        <div class="vm-desc">En mars 2026, le Maire Amossou a ouvert la porte de la mairie à l'Agence Nationale Pour l'Emploi (AnpE) en s'engageant à descendre lui-même dans les arrondissements pour les séances de sensibilisation à l'emploi. Une démarche de terrain inédite pour rapprocher les jeunes des programmes d'insertion professionnelle.</div>
+      </div>
+      <div>
+        <div class="vm-icon"><svg width="20" height="20" fill="none" stroke="#C9A94B" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="vm-title">Commerce & échanges transfrontaliers</div>
+        <div class="vm-desc">Adja-Ouèrè borde la République Fédérale du Nigéria. Cette proximité est un atout économique immense que le Maire entend structurer : dynamisation des marchés locaux, facilitation des échanges, développement des filières commerciales entre les deux pays.</div>
+      </div>
+    </div>
+    <div class="vm-card">
+      <div class="vm-icon"><svg width="20" height="20" fill="none" stroke="#C9A94B" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="vm-title">Agriculture</div>
+      <div class="vm-desc">59% de la population active d'Adja-Ouèrè est dans l'agriculture. Maïs, manioc, igname, tomate, arachide, palmier à huile — valoriser ces filières vivrières et renforcer l'économie agricole locale.</div>
+    </div>
+    <div class="vm-card">
+      <div class="vm-icon"><svg width="20" height="20" fill="none" stroke="#C9A94B" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+      <div class="vm-title">Santé & accès aux soins</div>
+      <div class="vm-desc">Renforcement des centres de santé dans les arrondissements ruraux d'Adja-Ouèrè, Ikpinlè, Kpolou, Massè, Oko-Akaré et Tonnoukon pour réduire les inégalités d'accès aux soins.</div>
+    </div>
+    <div class="vm-card">
+      <div class="vm-icon"><svg width="20" height="20" fill="none" stroke="#C9A94B" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+      <div class="vm-title">Éducation</div>
+      <div class="vm-desc">Amélioration des infrastructures scolaires, fidélisation des enseignants dans les zones rurales et renforcement du taux de scolarisation — investir dans la jeunesse c'est investir dans l'avenir d'Adja-Ouèrè.</div>
+    </div>
+    <div class="vm-card">
+      <div class="vm-icon"><svg width="20" height="20" fill="none" stroke="#C9A94B" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div class="vm-title">Eau & assainissement</div>
+      <div class="vm-desc">Amélioration de l'accès à l'eau potable dans les 76 villages, travaux d'assainissement dans la ville d'Adja-Ouèrè et les zones de la Dépression de la Lama — cadre de vie et santé publique.</div>
+    </div>
+    <div class="vm-card">
+      <div class="vm-icon"><svg width="20" height="20" fill="none" stroke="#C9A94B" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div>
+      <div class="vm-title">Tourisme & patrimoine</div>
+      <div class="vm-desc">Valorisation de la forêt classée d'Itchèdè-Toffo, des forêts sacrées, des auberges et des ressources culturelles locales pour développer un tourisme communautaire générateur de revenus.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RÉALISATIONS -->
+<section id="real">
+  <div class="se rev"><div class="se-l"></div><span>Actions concrètes</span></div>
+  <h2 class="stitle rev">Les premiers pas,<br><span style="color:var(--terre)">déjà visibles.</span></h2>
+  <p class="ssub rev">Dès son installation en février 2026, le Maire Amossou a enclenché une dynamique de proximité et de partenariat au service des populations.</p>
+
+  <div class="real-masonry">
+    <div class="rm-card accent">
+      <div class="rm-num">01</div>
+      <div class="rm-title">Partenariat AnpE · Emploi des jeunes</div>
+      <div class="rm-desc">Première action majeure : accueil de l'Agence Nationale Pour l'Emploi en mars 2026 et engagement personnel du Maire à accompagner les équipes dans les arrondissements pour sensibiliser les jeunes aux programmes d'insertion. Une mairie ouverte, un maire de terrain.</div>
+      <span class="rm-tag">Mars 2026 · Emploi</span>
+    </div>
+    <div class="rm-card">
+      <div class="rm-num">02</div>
+      <div class="rm-title">Installation de l'exécutif communal</div>
+      <div class="rm-desc">Mise en place d'un exécutif communal complet et opérationnel le 16 février 2026, avec deux adjoints aux profils complémentaires, prêt à conduire les 6 arrondissements et 76 villages vers les objectifs du mandat.</div>
+      <span class="rm-tag">Fév. 2026 · Gouvernance</span>
+    </div>
+    <div class="rm-card">
+      <div class="rm-num">03</div>
+      <div class="rm-title">Ouverture institutionnelle</div>
+      <div class="rm-desc">Accueil de toutes les délégations et partenaires institutionnels dès les premières semaines du mandat — AnpE, préfecture, services déconcentrés — posant les bases d'une gouvernance partenariale et inclusive.</div>
+      <span class="rm-tag">2026 · Partenariats</span>
+    </div>
+    <div class="rm-card">
+      <div class="rm-num">04</div>
+      <div class="rm-title">Priorité agriculture & autonomie alimentaire</div>
+      <div class="rm-desc">Plan de soutien aux 59% d'actifs agricoles de la commune : structuration des filières maïs, manioc, palmier à huile — et appui aux marchés locaux pour fixer les revenus dans la commune plutôt que de les laisser fuir vers les centres urbains.</div>
+      <span class="rm-tag">En préparation · Agriculture</span>
+    </div>
+    <div class="rm-card">
+      <div class="rm-num">05</div>
+      <div class="rm-title">Développement du commerce frontalier</div>
+      <div class="rm-desc">Valorisation de la position géographique stratégique d'Adja-Ouèrè, limitrophe du Nigéria, pour structurer les échanges commerciaux transfrontaliers et développer les infrastructures marchandes locales.</div>
+      <span class="rm-tag">En cours · Commerce</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="se rev"><div class="se-l"></div><span>Galerie</span></div>
+  <h2 class="stitle rev">Le Maire <span style="color:var(--terre)">en images</span>.</h2>
+
+  <div class="gal-layout rev">
+    <div class="gi span2r">
+      <img src="pha.jpg" alt="Laurent Amossou — Portrait officiel"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="gi-ph" style="display:none;height:100%">
+        <svg width="28" height="28" fill="none" stroke="#8B5E3C" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <p>pha.jpg</p>
+      </div>
+      <div class="gi-ov"><div class="gi-cap">Portrait officiel</div></div>
+    </div>
+    <div class="gi">
+      <img src="phb.jpg" alt="Laurent Amossou — Activité"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="gi-ph" style="display:none">
+        <svg width="28" height="28" fill="none" stroke="#8B5E3C" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <p>phb.jpg</p>
+      </div>
+      <div class="gi-ov"><div class="gi-cap">En activité</div></div>
+    </div>
+    <div class="gi">
+      <img src="phc.jpg" alt="Laurent Amossou — Terrain"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="gi-ph" style="display:none">
+        <svg width="28" height="28" fill="none" stroke="#8B5E3C" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <p>phc.jpg</p>
+      </div>
+      <div class="gi-ov"><div class="gi-cap">Sur le terrain</div></div>
+    </div>
+    <div class="gi span2c">
+      <img src="phd.jpg" alt="Laurent Amossou — Cérémonie"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="gi-ph" style="display:none">
+        <svg width="28" height="28" fill="none" stroke="#8B5E3C" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <p>phd.jpg</p>
+      </div>
+      <div class="gi-ov"><div class="gi-cap">Cérémonie officielle</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNE EN CHIFFRES -->
+<section id="commune">
+  <div class="se rev"><div class="se-l"></div><span>Adja-Ouèrè en chiffres</span></div>
+  <h2 class="stitle rev">Un territoire<br><span style="color:var(--or-clair)">aux richesses multiples.</span></h2>
+  <p class="ssub rev">Commune agricole, carrefour commercial, porte du Nigéria — Adja-Ouèrè est un territoire à fort potentiel que le Maire Amossou est déterminé à révéler.</p>
+
+  <div class="commune-grid rev">
+    <div class="cg-card">
+      <div class="cg-icon"><svg width="20" height="20" fill="none" stroke="#C49A6C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div class="cg-title">Géographie</div>
+      <div class="cg-desc">550 km² · 6 arrondissements · 76 villages · Dépression de la Lama divisant la commune en deux zones. Frontière avec le Nigéria à l'est — une position stratégique unique dans la sous-région.</div>
+    </div>
+    <div class="cg-card">
+      <div class="cg-icon"><svg width="20" height="20" fill="none" stroke="#C49A6C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="cg-title">Agriculture (59%)</div>
+      <div class="cg-desc">Maïs, riz, igname, manioc, patate douce, arachide, tomate, piment, gombo, palmier à huile. Deux saisons culturales annuelles grâce au climat subéquatorial — un grenier naturel à valoriser.</div>
+    </div>
+    <div class="cg-card">
+      <div class="cg-icon"><svg width="20" height="20" fill="none" stroke="#C49A6C" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div>
+      <div class="cg-title">Commerce transfrontalier</div>
+      <div class="cg-desc">Limitrophe du Nigéria, Adja-Ouèrè est un carrefour naturel d'échanges commerciaux avec les pays voisins. Potentiel immense pour le commerce informel et structuré entre les deux pays.</div>
+    </div>
+    <div class="cg-card">
+      <div class="cg-icon"><svg width="20" height="20" fill="none" stroke="#C49A6C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <div class="cg-title">Ethnies & religion</div>
+      <div class="cg-desc">Commune cosmopolite : Adja, Fon, Yoruba — une diversité culturelle riche qui nourrit les échanges et la cohésion sociale, berceau de pratiques traditionnelles ancestrales.</div>
+    </div>
+    <div class="cg-card">
+      <div class="cg-icon"><svg width="20" height="20" fill="none" stroke="#C49A6C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg></div>
+      <div class="cg-title">Tourisme</div>
+      <div class="cg-desc">Forêt classée d'Itchèdè-Toffo, forêts sacrées, Auberge de la Paix d'Ologo, Motel 2001 à Ikpinlè — des attraits naturels et culturels à valoriser pour un tourisme local authentique.</div>
+    </div>
+    <div class="cg-card">
+      <div class="cg-icon"><svg width="20" height="20" fill="none" stroke="#C49A6C" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <div class="cg-title">Ressources naturelles</div>
+      <div class="cg-desc">Ruisseaux Iguidi, Gba, Idogbè · Retenues d'eau saisonnières · Sols ferrugineux et argileux fertiles · Savanes arborées — un patrimoine naturel à préserver et à exploiter durablement.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="se rev"><div class="se-l"></div><span>Mairie d'Adja-Ouèrè</span></div>
+  <h2 class="stitle rev">Prendre contact<br><span style="color:var(--terre)">avec la mairie.</span></h2>
+  <p class="ssub rev">Pour toute démarche administrative, partenariat ou initiative citoyenne — la porte est ouverte.</p>
+
+  <div class="ct-grid">
+    <div class="ct-info-block rev">
+      <div class="ct-item">
+        <div class="ct-icon"><svg width="18" height="18" fill="none" stroke="#8B5E3C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 011 1.18 2 2 0 013 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg></div>
+        <div>
+          <div class="ct-label">Téléphone</div>
+          <a href="tel:+22995055454" class="ct-val">+229 95 05 54 54</a>
+        </div>
+      </div>
+      <div class="ct-item">
+        <div class="ct-icon"><svg width="18" height="18" fill="none" stroke="#8B5E3C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+        <div>
+          <div class="ct-label">Email officiel</div>
+          <a href="mailto:mairieouere@yahoo.fr" class="ct-val">mairieouere@yahoo.fr</a>
+        </div>
+      </div>
+      <div class="ct-item">
+        <div class="ct-icon"><svg width="18" height="18" fill="none" stroke="#8B5E3C" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <div class="ct-label">Adresse</div>
+          <span class="ct-val">BP 02 Adja-Ouèrè<br>Département du Plateau, Bénin</span>
+        </div>
+      </div>
+      <div class="ct-item">
+        <div class="ct-icon"><svg width="18" height="18" fill="none" stroke="#8B5E3C" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div>
+        <div>
+          <div class="ct-label">Site officiel</div>
+          <a href="https://decentralisation.gouv.bj" target="_blank" rel="noopener" class="ct-val">decentralisation.gouv.bj</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev">
+      <div class="form-wrap">
+        <p class="fh">Envoyer un message à la mairie</p>
+        <div class="fg2"><label class="fl2">Nom complet</label><input type="text" class="fi2" placeholder="Votre prénom et nom"></div>
+        <div class="fg2"><label class="fl2">Téléphone / Email</label><input type="text" class="fi2" placeholder="+229 XX XX XX XX"></div>
+        <div class="fg2"><label class="fl2">Objet</label><input type="text" class="fi2" placeholder="Objet de votre message"></div>
+        <div class="fg2"><label class="fl2">Message</label><textarea class="fta2" placeholder="Votre message..."></textarea></div>
+        <button class="fsub2" onclick="sf(this)">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Envoyer le message
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl3">Laurent Kolawolé Amossou</div>
+  <div class="fs3">Maire d'Adja-Ouèrè · Département du Plateau · République du Bénin</div>
+  <div class="fflag"><div class="fg3"></div><div class="fy3"></div><div class="fr3"></div></div>
+  <div class="fdiv"></div>
+  <div class="fcopy">© 2026 Mairie d'Adja-Ouèrè · Bloc Républicain · Tous droits réservés</div>
+</footer>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/22995055454" target="_blank" rel="noopener" class="wa" title="WhatsApp Mairie">
+  <svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('hidden'),2900)});
+  window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40)});
+  const bg=document.getElementById('burger');
+  const mm=document.getElementById('mmenu');
+  bg.addEventListener('click',()=>{bg.classList.toggle('open');mm.classList.toggle('open')});
+  function cm(){bg.classList.remove('open');mm.classList.remove('open')}
+
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')})},{threshold:0.1});
+  document.querySelectorAll('.rev,.tl-item,.vm-card,.rm-card').forEach(el=>obs.observe(el));
+  document.querySelectorAll('.vm-card').forEach((c,i)=>c.style.transitionDelay=(i*.07)+'s');
+  document.querySelectorAll('.rm-card').forEach((c,i)=>c.style.transitionDelay=(i*.08)+'s');
+  document.querySelectorAll('.tl-item').forEach((c,i)=>c.style.transitionDelay=(i*.08)+'s');
+
+  function sf(b){
+    const o=b.innerHTML;
+    b.innerHTML='<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Message envoyé !';
+    b.style.background='var(--vert-foret)';
+    setTimeout(()=>{b.innerHTML=o;b.style.background=''},3000)
+  }
+</script>
+</body>
+</html>
